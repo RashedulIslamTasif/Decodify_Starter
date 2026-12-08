@@ -1,51 +1,29 @@
 import { TUNING_KEY } from './game';
 
-/**
- * Every number that decides how the game *feels* lives here.
- *
- * These are deliberately mutable: the in-game tuning panel (`~`) edits this
- * object live, and the values are persisted to localStorage. Physics reads
- * them every frame, so changes are instant — no reload.
- *
- * See docs/TUNING.md for what each knob does and how to tune it.
- */
 export const TUNING = {
-  // TODO(workshop): tune these with the `~` panel, then paste your values here
-  // (challenge 5).
-  /** Downward acceleration, px/s². Arcade physics world gravity. */
-  gravity: 1900,
-  /** Terminal fall speed, px/s. */
-  maxFall: 900,
+  gravity: 2050,
+  maxFall: 920,
 
-  /** Horizontal acceleration while a direction is held, px/s². */
-  runAccel: 2400,
-  /** Deceleration when no direction is held on the ground, px/s². */
-  runDecel: 3000,
-  /** Acceleration while airborne, px/s². Lower = floatier control. */
-  airAccel: 1700,
-  /** Top running speed, px/s. */
-  maxRun: 265,
+  runAccel: 3200,
+  runDecel: 4200,
+  airAccel: 2400,
+  maxRun: 285,
 
-  /** Instant upward speed applied on jump, px/s. Height ≈ v² / (2·gravity). */
-  jumpVelocity: 650,
-  /** Multiply upward velocity by this when jump is released early. */
-  jumpCut: 0.45,
-  /** Grace period after leaving a ledge where a jump still works, ms. */
-  coyoteMs: 110,
-  /** How early a jump press is remembered before landing, ms. */
-  jumpBufferMs: 130,
+  jumpVelocity: 690,
+  jumpCut: 0.42,
+  coyoteMs: 130,
+  jumpBufferMs: 140,
 
-  /** Upward speed after stomping an enemy, px/s. */
-  stompBounce: 430,
-  /** Upward speed from a spring, px/s. */
-  springVelocity: 1000,
+  dashSpeed: 560,
+  dashMs: 165,
+  dashCooldownMs: 650,
 
-  /** Invulnerability window after taking a hit, ms. */
+  stompBounce: 460,
+  springVelocity: 1040,
+
   invulnMs: 1200,
-  /** Horizontal knockback away from the thing that hit you, px/s. */
-  knockbackX: 210,
-  /** Vertical knockback when hit, px/s. */
-  knockbackY: 300,
+  knockbackX: 220,
+  knockbackY: 320,
 };
 
 export type TuningKey = keyof typeof TUNING;
@@ -55,11 +33,9 @@ export interface TuningMeta {
   step: number;
   min: number;
   max: number;
-  /** Optional note shown under the label in the panel. */
   note?: string;
 }
 
-/** Order here is the order shown in the tuning panel. */
 export const TUNING_META: Record<TuningKey, TuningMeta> = {
   gravity: { label: 'gravity', step: 50, min: 400, max: 4000 },
   maxFall: { label: 'max fall speed', step: 50, min: 200, max: 2000 },
@@ -77,6 +53,9 @@ export const TUNING_META: Record<TuningKey, TuningMeta> = {
   jumpCut: { label: 'jump cut', step: 0.05, min: 0.1, max: 1 },
   coyoteMs: { label: 'coyote time (ms)', step: 10, min: 0, max: 300 },
   jumpBufferMs: { label: 'jump buffer (ms)', step: 10, min: 0, max: 300 },
+  dashSpeed: { label: 'dash speed', step: 20, min: 250, max: 1000 },
+  dashMs: { label: 'dash duration (ms)', step: 10, min: 80, max: 400 },
+  dashCooldownMs: { label: 'dash cooldown (ms)', step: 50, min: 100, max: 2000 },
   stompBounce: { label: 'stomp bounce', step: 10, min: 0, max: 900 },
   springVelocity: { label: 'spring power', step: 20, min: 0, max: 1800 },
   invulnMs: { label: 'invuln time (ms)', step: 100, min: 0, max: 4000 },
@@ -88,7 +67,6 @@ export const TUNING_KEYS = Object.keys(TUNING_META) as TuningKey[];
 
 const DEFAULTS: Record<TuningKey, number> = { ...TUNING };
 
-/** Load saved tuning overrides from localStorage. Safe to call in Node. */
 export function loadTuningOverrides(): void {
   try {
     if (typeof localStorage === 'undefined') return;
@@ -102,7 +80,7 @@ export function loadTuningOverrides(): void {
       }
     }
   } catch {
-    // Corrupt tuning data should never stop the game from booting.
+    // ignore
   }
 }
 
@@ -115,7 +93,7 @@ export function saveTuningOverrides(): void {
     }
     localStorage.setItem(TUNING_KEY, JSON.stringify(out));
   } catch {
-    // Ignore quota/private-mode errors.
+    // ignore
   }
 }
 

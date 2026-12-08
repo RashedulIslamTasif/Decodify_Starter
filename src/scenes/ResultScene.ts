@@ -2,12 +2,12 @@ import Phaser from 'phaser';
 import { DEPTH, GAME, SCENES } from '@/config/game';
 import { bus } from '@/core/EventBus';
 import { getLevel, nextLevel } from '@/levels/worlds';
+import { formatTime } from '@/scenes/HudScene';
 import { gameState } from '@/systems/GameState';
 import { save } from '@/systems/SaveManager';
 import { Button } from '@/ui/Button';
 import type { RunResult } from '@/types';
 
-/** End-of-level / game-over screen. */
 export class ResultScene extends Phaser.Scene {
   private result!: RunResult;
 
@@ -28,7 +28,7 @@ export class ResultScene extends Phaser.Scene {
       .setDepth(DEPTH.background);
 
     this.add
-      .text(GAME.WIDTH / 2, 118, complete ? 'LEVEL COMPLETE' : 'GAME OVER', {
+      .text(GAME.WIDTH / 2, 108, complete ? 'LEVEL COMPLETE' : 'GAME OVER', {
         fontFamily: GAME.FONT,
         fontSize: '54px',
         fontStyle: 'bold',
@@ -40,7 +40,7 @@ export class ResultScene extends Phaser.Scene {
       .setDepth(DEPTH.overlay);
 
     this.add
-      .text(GAME.WIDTH / 2, 172, level?.name ?? data.levelId, {
+      .text(GAME.WIDTH / 2, 162, level?.name ?? data.levelId, {
         fontFamily: GAME.FONT,
         fontSize: '20px',
         color: '#eaf3ff',
@@ -48,16 +48,20 @@ export class ResultScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(DEPTH.overlay);
 
+    const timeRow =
+      typeof data.elapsedMs === 'number' ? [`Clear time        ${formatTime(data.elapsedMs)}`] : [];
+
     const lines = complete
       ? [
           `Coins collected   ${data.coins}`,
           `Score             ${data.score}`,
           `Lives remaining   ${data.lives}`,
+          ...timeRow,
         ]
-      : [`Coins collected   ${data.coins}`, `Score             ${data.score}`];
+      : [`Coins collected   ${data.coins}`, `Score             ${data.score}`, ...timeRow];
 
     this.add
-      .text(GAME.WIDTH / 2, 236, lines.join('\n'), {
+      .text(GAME.WIDTH / 2, 218, lines.join('\n'), {
         fontFamily: GAME.MONO,
         fontSize: '17px',
         color: '#dbe7ff',
@@ -71,7 +75,7 @@ export class ResultScene extends Phaser.Scene {
       this.add
         .text(
           GAME.WIDTH / 2,
-          316,
+          324,
           `best on this level   ${best.coins} coins  ·  ${best.score} pts`,
           {
             fontFamily: GAME.MONO,

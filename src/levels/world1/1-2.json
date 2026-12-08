@@ -1,19 +1,16 @@
 {
   "id": "1-2",
   "world": 1,
-  "name": "The Toolkit",
+  "name": "The Toolkit+",
   "theme": "dusk",
-  "playerStart": {
-    "x": 2,
-    "y": 13
-  },
+  "playerStart": { "x": 2, "y": 13 },
   "legend": {
     "#": "solid",
     "=": "oneway",
     "^": "spike",
     "S": "spring"
   },
-  "hint": "Springs launch you higher. Ride the moving platform over the gap.",
+  "hint": "Springs, Boost Pads, Crushers, Warp Portals & Locked Vaults—grab the Key!",
   "map": [
     "........................................................................",
     "........................................................................",
@@ -27,7 +24,7 @@
     "........................................................................",
     "...............====.....................................................",
     "........................................................................",
-    "..........====..........................................====............",
+    "..........====..........................................====......###...",
     "........................................................................",
     "...................................S........^^..........................",
     "######################......######################...###################",
@@ -40,183 +37,36 @@
       "y": 14,
       "name": "Keeper",
       "lines": [
-        "Welcome to the workshop!",
-        "Open src/content/index.ts to add your own rules.",
-        "The spring over there is very proud of itself."
+        "Grab the Golden Key-Card on the high platform near the Portal!",
+        "Press E to flip the Cyan Phase bridge over the final gap.",
+        "Watch out for the Crusher and Saw Blade!"
       ]
     },
-    {
-      "type": "coin",
-      "x": 8,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 9,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 10,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 11,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 12,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 13,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 15,
-      "y": 9
-    },
-    {
-      "type": "coin",
-      "x": 16,
-      "y": 9
-    },
-    {
-      "type": "coin",
-      "x": 17,
-      "y": 9
-    },
-    {
-      "type": "coin",
-      "x": 18,
-      "y": 9
-    },
-    {
-      "type": "coin",
-      "x": 22,
-      "y": 12
-    },
-    {
-      "type": "coin",
-      "x": 23,
-      "y": 12
-    },
-    {
-      "type": "coin",
-      "x": 24,
-      "y": 12
-    },
-    {
-      "type": "coin",
-      "x": 25,
-      "y": 12
-    },
-    {
-      "type": "coin",
-      "x": 26,
-      "y": 12
-    },
-    {
-      "type": "coin",
-      "x": 34,
-      "y": 10
-    },
-    {
-      "type": "coin",
-      "x": 35,
-      "y": 10
-    },
-    {
-      "type": "coin",
-      "x": 36,
-      "y": 10
-    },
-    {
-      "type": "coin",
-      "x": 37,
-      "y": 10
-    },
-    {
-      "type": "coin",
-      "x": 46,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 47,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 48,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 56,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 57,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 58,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 59,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 65,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 66,
-      "y": 14
-    },
-    {
-      "type": "enemy.walker",
-      "x": 14,
-      "y": 14
-    },
-    {
-      "type": "enemy.walker",
-      "x": 32,
-      "y": 14
-    },
-    {
-      "type": "enemy.walker",
-      "x": 38,
-      "y": 14
-    },
-    {
-      "type": "enemy.walker",
-      "x": 60,
-      "y": 14
-    },
-    {
-      "type": "platform.moving",
-      "x": 23,
-      "y": 13,
-      "dx": 5,
-      "dy": 0,
-      "speed": 90
-    },
-    {
-      "type": "goal",
-      "x": 69,
-      "y": 14
-    }
+    { "type": "pickup.shield", "x": 16, "y": 9 },
+    { "type": "pad.boost", "x": 17, "y": 14, "dir": 1 },
+    { "type": "platform.crumble", "x": 23, "y": 15, "w": 2 },
+    { "type": "platform.moving", "x": 23, "y": 13, "dx": 4, "dy": 0, "speed": 90 },
+    { "type": "checkpoint", "x": 31, "y": 14 },
+    { "type": "zone.updraft", "x": 29, "y": 14, "heightTiles": 7 },
+    { "type": "hazard.saw", "x": 37, "y": 13, "dx": 4, "dy": 0, "speed": 95 },
+    { "type": "hazard.crusher", "x": 42, "y": 11, "dropTiles": 3 },
+    { "type": "phase.switch", "x": 49, "y": 14 },
+    { "type": "phase.block", "x": 50, "y": 15, "channel": "A", "w": 3 },
+    { "type": "portal.warp", "x": 57, "y": 11, "toX": 64, "toY": 13 },
+    { "type": "pickup.key", "x": 58, "y": 11 },
+    { "type": "hazard.laser", "x": 62, "y": 11, "heightTiles": 4, "offsetMs": 0 },
+    { "type": "door.locked", "x": 67, "y": 14 },
+    { "type": "enemy.walker", "x": 14, "y": 14 },
+    { "type": "enemy.hopper", "x": 19, "y": 14 },
+    { "type": "enemy.drone", "x": 42, "y": 9, "dx": 5, "dy": 0, "speed": 95 },
+    { "type": "enemy.walker", "x": 59, "y": 14 },
+    { "type": "coin", "x": 10, "y": 11 },
+    { "type": "coin", "x": 11, "y": 11 },
+    { "type": "coin", "x": 34, "y": 10 },
+    { "type": "coin", "x": 36, "y": 10 },
+    { "type": "coin", "x": 46, "y": 14 },
+    { "type": "coin", "x": 47, "y": 14 },
+    { "type": "coin", "x": 65, "y": 14 },
+    { "type": "goal", "x": 69, "y": 14 }
   ]
 }
