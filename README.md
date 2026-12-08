@@ -2,6 +2,12 @@
 
 An upgraded, high-juice 2D Cyber-Kinetic platformer built on Phaser 3, TypeScript, and Vite for the **Decode December: Online Preliminary Hackathon**.
 
+## Live Demo
+
+Play it in your browser: **https://decodify-starter-ten-ivory.vercel.app/**
+
+> The hosted build runs in AI offline-fallback mode unless an AI key is configured on the server (see [AI Features & Offline Fallback Behavior](#ai-features--offline-fallback-behavior)).
+
 ## Quick Start
 
 ```bash
